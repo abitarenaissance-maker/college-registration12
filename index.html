@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVET Student Registration</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .box { background: white; padding: 30px; border-radius: 20px; width: 100%; max-width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 5px solid #3ecf8e; }
+        .logo { width: 90px; height: 90px; display: block; margin: 0 auto 15px auto; object-fit: contain; background: #eee; }
+        h2 { text-align: center; color: #1c1e21; margin-bottom: 5px; font-size: 22px; }
+        p.subtitle { text-align: center; color: #606770; font-size: 14px; margin-bottom: 25px; }
+        label { font-size: 13px; font-weight: 600; color: #4b4f56; display: block; margin-top: 15px; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border: 1.5px solid #dddfe2; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        button { background: #3ecf8e; color: white; border: none; padding: 16px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 25px; font-size: 17px; }
+        #status { text-align: center; font-weight: 600; margin-top: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+<img src="images.jpeg" alt="College Logo"
+ Logo" class="logo" onerror="this.src='https://via.placeholder.com/90?text=LOGO'">
+    
+    <h2>TVET Registration</h2>
+    <p class="subtitle">Official Student Enrollment Portal</p>
+    
+    <label>Full Name:</label>
+    <input type="text" id="studentName" placeholder="Enter Full Name">
+
+    <label>Student ID:</label>
+    <input type="text" id="studentId" placeholder="e.g. TVET-2026-001">
+
+    <label>Department:</label>
+    <select id="department">
+        <option value="">-- Select Department --</option>
+        <option value="Auto">Automotive</option>
+        <option value="Plumbing">Plumbing Installation</option>
+        <option value="Wood Work">Wood Work</option>
+        <option value="HNS">HNS</option>
+        <option value="Accounting">Accounting</option>
+    </select>
+
+    <label>Passport Photo:</label>
+    <input type="file" id="photoInput" accept="image/*">
+
+    <label>Supporting Documents (PDF/Image):</label>
+    <input type="file" id="fileInput">
+
+    <button id="submitBtn">Submit Registration</button>
+    <div id="status"></div>
+</div>
+
+<script>
+    const SUPABASE_URL = "https://pxyzlrqylkdzqkxfnvwd.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4eXpscnF5bGtkenFreGZ
